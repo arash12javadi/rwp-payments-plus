@@ -1,7 +1,7 @@
 {
   "id": "rwp-payments-plus",
   "name": "RWP Payments Plus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "React-WP",
   "description": "More ways to pay in every shop on the site: PayPal, Mollie (iDEAL, Bancontact, cards, Klarna and more) and GoCardless Instant Bank Pay (Open Banking). Choose which ones your site offers; each shop switches them on with its own credentials.",
   "entry": "./index.tsx",
@@ -15,8 +15,5 @@
       "Credentials saved for these payment methods stay in each shop's own payment settings (sealed) until you remove them there.",
       "Orders paid with them keep their payment method and reference."
     ]
-  },
-  "requires": {
-    "core": "3.4.0"
   }
 }

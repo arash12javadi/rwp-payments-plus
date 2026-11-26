@@ -54,6 +54,13 @@ Methods that settle later (SEPA Direct Debit, bank debits) need the Stripe webho
 - **Only this plugin may use the id `paypal`** (`PLUGIN_OWNED_GATEWAY_IDS` in core), because shops hold PayPal orders, settings
   and refunds under it.
 
+## Works with any core
+
+It needs no particular core release (core v3.3.1 and later have the payment-gateway registry it plugs into). On a core from before
+20261126, PayPal is still built into core: that core refuses this plugin's PayPal, so PayPal stays core's own (same fields, same
+behaviour) while Mollie and GoCardless are added. Such a core also cannot read the choice on **Payment methods**, so every method of
+this plugin is offered there (each still switched off in each shop until it is set up).
+
 ## Moving from the built-in PayPal (before 20261126)
 
 - PayPal credentials saved on the Shop payments card before the move **keep working**: they are read as PayPal's fields until

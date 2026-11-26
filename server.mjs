@@ -30,11 +30,21 @@ export default {
   id: 'rwp-payments-plus',
   routes: {},
 
+  /**
+   * Works with any core that has the payment-gateway registry, whichever release it is. A core from before 20261126 still has
+   * PayPal built in and refuses the id: PayPal then stays core's own, and Mollie and GoCardless are registered anyway. A core
+   * without readPublicOption cannot read the owner's choice: every method of this plugin is then offered (each still starts
+   * switched off in every shop until it is set up there).
+   */
   register({ registerPaymentGateway, addFilter, readPublicOption }) {
-    for (const gateway of PAYMENTS_PLUS_GATEWAYS) registerPaymentGateway(gateway);
-    addFilter('rwp_payment_gateways', async (gateways) => {
-      const stored = typeof readPublicOption === 'function' ? await readPublicOption(CHOICE_OPTION) : null;
-      return keepChosen(gateways, chosenGatewayIds(stored));
-    });
+    for (const gateway of PAYMENTS_PLUS_GATEWAYS) {
+      try {
+        registerPaymentGateway(gateway);
+      } catch (error) {
+        console.warn(`[rwp-payments-plus] ${gateway.label} is not added: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+    if (typeof readPublicOption !== 'function') return;
+    addFilter('rwp_payment_gateways', async (gateways) => keepChosen(gateways, chosenGatewayIds(await readPublicOption(CHOICE_OPTION))));
   },
 };
